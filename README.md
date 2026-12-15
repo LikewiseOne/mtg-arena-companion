@@ -2,12 +2,14 @@
 
 A local-first journal for MTG Arena. Import a Tapps collection, keep Arena deck lists as version snapshots, log results and export your data for analysis.
 
+[Open the app](https://likewiseone.github.io/mtg-arena-companion/)
+
 ## Run locally
 
 Use Node.js 24 LTS with npm.
 
 ~~~sh
-npm install
+npm ci
 npm run dev
 ~~~
 
@@ -15,7 +17,7 @@ Run **npm test** and **npm run build** before pushing. **npm run preview** serve
 
 ## GitHub Pages
 
-In Settings → Pages, select **GitHub Actions** as the source. Push to **main** to run the Pages workflow. The workflow sets the project base path from the repository name.
+In Settings → Pages, select **GitHub Actions** as the source. Push app changes to **main** to run the Pages workflow. The workflow sets the project base path from the repository name.
 
 ## On iPhone
 
