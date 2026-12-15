@@ -44,3 +44,7 @@ Version 0.2.0 adds experimental Arena match capture to the GitHub Pages app. Acc
 4. Use **Deck library → Add original deck list** to attach the exact Immortal Army v1.0 Arena export. Continue owned-card coverage and wildcard planning after capture validation.
 
 To resume on another computer, clone the source repository and follow [README.md](README.md). Restore a JSON backup to bring existing play data to the new browser.
+
+## Capture release verification
+
+The v0.2 Pages build and seven regression tests passed. A synthetic Windows session exercised log rotation, persistence, pairing authorization, and duplicate suppression. The deployed app previewed a synthetic result at phone width with no horizontal overflow. Close all open companion tabs and relaunch if an older offline build is still visible.
