@@ -48,3 +48,9 @@ To resume on another computer, clone the source repository and follow [README.md
 ## Capture release verification
 
 The v0.2 Pages build and seven regression tests passed. A synthetic Windows session exercised log rotation, persistence, pairing authorization, and duplicate suppression. The deployed app previewed a synthetic result at phone width with no horizontal overflow. Close all open companion tabs and relaunch if an older offline build is still visible.
+
+## iPhone screenshot feasibility
+
+The iPhone Files check did not expose the Arena session log. Local OCR of the center crop read DEFEAT on a real iPhone result screenshot and returned no text on the paired battlefield-only screenshot. This was a Windows OCR experiment. It did not validate the iPhone browser or the Victory screen.
+
+The next bounded milestone is a browser-local result screenshot importer in Match Log. Prefill a result only when the centered result text is recognized. Ask for manual selection when recognition is uncertain. Review the deck version and optional matchup before saving. Verify Victory and Defeat, battlefield-only input, and photo selection on an iPhone. Leave battlefield parsing and automatic collection updates for separate milestones.
