@@ -2,6 +2,16 @@ name: Build and deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - '.github/workflows/deploy.yml'
+      - 'index.html'
+      - 'package*.json'
+      - 'public/**'
+      - 'scripts/**'
+      - 'src/**'
+      - 'test/**'
+      - 'tsconfig.json'
+      - 'vite.config.js'
   workflow_dispatch:
 
 permissions:
@@ -16,31 +26,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: "24"
-      - name: Expand the initial source snapshot
-        if: hashFiles('mtg-arena-companion-source.zip') != ''
-        run: unzip -oq mtg-arena-companion-source.zip -x '.github/*'
-      - run: npm install --no-audit --no-fund
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
         env:
-          PAGES_BASE: /mtg-arena-companion/
-      - name: Commit the verified source and dependency lock
-        if: hashFiles('mtg-arena-companion-source.zip') != ''
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm mtg-arena-companion-source.zip
-          git add -A
-          git diff --cached --check
-          git commit -m "Build the mobile companion prototype"
-          git push origin HEAD:main
+          PAGES_BASE: /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
