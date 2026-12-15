@@ -37,3 +37,9 @@ Use React and TypeScript with Vite and a versioned localStorage document. Keep n
 3. **Free-to-play planning.** Compare deck lists to owned copies, track candidate upgrades and wildcards, and extend version and matchup reporting as actual match volume grows.
 4. **Tapps match data.** Obtain a representative export, map fields and identify a safe deduplication key. Add import only after testing repeat imports and overlap with manual matches.
 5. **iOS capture feasibility.** Determine which logs iOS and Arena expose through supported means. Prototype screenshot recognition with user-selected photos and explicit review before saving results. Treat both paths as investigations.
+
+## Direct Arena tracking priority
+
+The next feature milestone is direct capture, with iPhone as the primary play device. A user-approved, free Windows helper reads and retains completed match results from Arena’s local logs and supplies them to the PWA. The import screen also accepts Arena log files and capture JSON for device-to-device use. Link imported results to a deck version in batches and deduplicate by Arena match ID.
+
+For iPhone, test whether a supported exported Arena log contains usable match results. Measure the number of steps before developing a screenshot-assisted fallback. Investigate collection changes and full owned-card counts separately. Preserve the existing collection snapshot until new data can be verified against it.

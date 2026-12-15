@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { manaColors, queues, results, type AppData, type ManaColor, type Match, type Queue, type Result } from "../model.ts";
 import { Empty, Icon, MatchRows, PageHeading } from "./Common.tsx";
+import { ArenaCapturePanel } from "./ArenaCapture.tsx";
 
 const colorNames: Record<ManaColor, string> = { W: "White", U: "Blue", B: "Black", R: "Red", G: "Green" };
 
@@ -60,12 +61,13 @@ function MatchForm({ data, editing, onSave, onCancel }: { data: AppData; editing
   </form>;
 }
 
-export function Matches({ data, onSave }: { data: AppData; onSave: (match: Match) => boolean }) {
+export function Matches({ data, onSave, onImport }: { data: AppData; onSave: (match: Match) => boolean; onImport: (matches: Match[]) => boolean }) {
   const [editing, setEditing] = useState<Match | null>(null);
   const [revision, setRevision] = useState(0);
   const matches = [...data.matches].sort((a, b) => b.playedAt.localeCompare(a.playedAt));
   return <>
     <PageHeading title="Match log">Record results and what happened between games.</PageHeading>
+    <ArenaCapturePanel data={data} onSave={onImport}/>
     <div className="match-layout">
       <section className="panel section-panel">
         <div className="section-heading"><h2>{editing ? "Edit match" : "Log a match"}</h2></div>
