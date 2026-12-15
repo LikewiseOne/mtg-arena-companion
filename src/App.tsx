@@ -90,7 +90,10 @@ export default function App() {
           decks: current.decks.some(({ id }) => id === deck.id) ?
             current.decks.map((item) => item.id === deck.id ? deck : item) : [...current.decks, deck],
         }), "Deck saved.")} onActivate={(id) => { save((current) => ({ ...current, activeDeckId: id }), "Active deck updated."); }}/>}
-        {section === "matches" && <Matches data={data} onSave={(match) => save((current) => ({
+        {section === "matches" && <Matches data={data} onImport={(matches) => save((current) => {
+          const existing = new Set(current.matches.map(({ id }) => id));
+          return { ...current, matches: [...current.matches, ...matches.filter(({ id }) => !existing.has(id))] };
+        }, "Arena matches added.")} onSave={(match) => save((current) => ({
           ...current,
           matches: current.matches.some(({ id }) => id === match.id) ?
             current.matches.map((item) => item.id === match.id ? match : item) : [...current.matches, match],
